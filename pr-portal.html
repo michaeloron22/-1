@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>פורטל יחצ"ן — מסיבוטבע</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="pr-body">
+
+<nav class="navbar navbar-dark">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">🌿</span>
+      <span class="logo-text">מסיבוטבע</span>
+    </a>
+    <div class="nav-actions">
+      <a href="index.html" class="btn-outline-nav">כל המסיבות</a>
+    </div>
+  </div>
+</nav>
+
+<div class="pr-portal-layout">
+
+  <!-- PR HERO -->
+  <div class="pr-hero">
+    <div class="pr-hero-content">
+      <div class="pr-greeting">שלום שקד! 👋</div>
+      <h1 class="pr-hero-title">הלינקים שלך</h1>
+      <p class="pr-hero-sub">מכרת 89 כרטיסים · צברת <strong class="highlight-green">₪534 עמלה</strong></p>
+    </div>
+    <div class="pr-hero-stats-row">
+      <div class="pr-hero-stat">
+        <div class="pr-hero-stat-val">89</div>
+        <div class="pr-hero-stat-label">כרטיסים נמכרו</div>
+      </div>
+      <div class="pr-hero-stat">
+        <div class="pr-hero-stat-val">₪10,680</div>
+        <div class="pr-hero-stat-label">סה"כ מכירות</div>
+      </div>
+      <div class="pr-hero-stat highlight">
+        <div class="pr-hero-stat-val">₪534</div>
+        <div class="pr-hero-stat-label">עמלה שלך</div>
+      </div>
+      <div class="pr-hero-stat">
+        <div class="pr-hero-stat-val">3</div>
+        <div class="pr-hero-stat-label">מסיבות</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MY LINKS -->
+  <div class="pr-content container">
+    <h2 class="pr-section-title">הלינקים המותאמים אישית שלך</h2>
+    <p class="pr-section-sub">לחץ "שלח בוואטסאפ" — ההודעה מוכנה, רק תבחר למי לשלוח</p>
+
+    <div class="pr-links-grid" id="prLinksGrid">
+
+      <!-- Event 1 -->
+      <div class="pr-link-card">
+        <div class="pr-link-card-header">
+          <div class="pr-link-event-emoji">🌲</div>
+          <div class="pr-link-event-info">
+            <h3>Forest Rave — ראש השנה</h3>
+            <p>15 ספטמבר 2025 · עין זיוון · ₪120 לכרטיס</p>
+          </div>
+          <span class="event-type-badge public">פומבית</span>
+        </div>
+
+        <div class="pr-link-url-box">
+          <span class="pr-link-url" id="link1">mesivateva.co.il/r/shaked/forest-rave</span>
+          <button class="copy-link-btn" onclick="copyLink('mesivateva.co.il/r/shaked/forest-rave', this)">
+            📋 העתק
+          </button>
+        </div>
+
+        <div class="pr-link-stats">
+          <div class="pr-link-stat">
+            <span class="pr-link-stat-val">89</span>
+            <span class="pr-link-stat-label">כרטיסים</span>
+          </div>
+          <div class="pr-link-stat">
+            <span class="pr-link-stat-val">₪10,680</span>
+            <span class="pr-link-stat-label">מכירות</span>
+          </div>
+          <div class="pr-link-stat highlight">
+            <span class="pr-link-stat-val">₪534</span>
+            <span class="pr-link-stat-label">העמלה שלך</span>
+          </div>
+          <div class="pr-link-stat">
+            <span class="pr-link-stat-val">143</span>
+            <span class="pr-link-stat-label">קליקים</span>
+          </div>
+        </div>
+
+        <div class="whatsapp-preview-box">
+          <div class="wa-preview-header">
+            <span class="wa-icon">💬</span>
+            <span>הודעת ווטסאפ מוכנה</span>
+            <button class="wa-edit-btn" onclick="toggleEditWA('wa1')">✏ ערוך</button>
+          </div>
+          <div class="wa-message" id="wa1" contenteditable="false">
+🌲 Forest Rave — ראש השנה הכי גדול בצפון!
+
+📍 עין זיוון, הגולן
+📅 15 ספטמבר 2025
+🎫 כרטיסים: ₪120
+
+מהרו — כרטיסים אוזלים! 🔥
+👉 mesivateva.co.il/r/shaked/forest-rave
+          </div>
+          <div class="wa-actions">
+            <button class="btn-whatsapp" onclick="openWhatsapp('wa1')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              שלח בוואטסאפ
+            </button>
+            <button class="btn-copy-msg" onclick="copyMessage('wa1')">📋 העתק הודעה</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 2 - Private -->
+      <div class="pr-link-card private-card">
+        <div class="pr-link-card-header">
+          <div class="pr-link-event-emoji">🔒</div>
+          <div class="pr-link-event-info">
+            <h3>Desert Moon — VIP</h3>
+            <p>22 ספטמבר 2025 · מכתש רמון · ₪200 לכרטיס</p>
+          </div>
+          <span class="event-type-badge private">פרטית 🔒</span>
+        </div>
+
+        <div class="private-notice">
+          <span>🤫 מסיבה פרטית — שתף רק עם אנשים אמינים. הלינק לא מופיע בציבור.</span>
+        </div>
+
+        <div class="pr-link-url-box">
+          <span class="pr-link-url" id="link2">mesivateva.co.il/r/shaked/desert-moon</span>
+          <button class="copy-link-btn" onclick="copyLink('mesivateva.co.il/r/shaked/desert-moon', this)">
+            📋 העתק
+          </button>
+        </div>
+
+        <div class="pr-link-stats">
+          <div class="pr-link-stat">
+            <span class="pr-link-stat-val">14</span>
+            <span class="pr-link-stat-label">כרטיסים</span>
+          </div>
+          <div class="pr-link-stat">
+            <span class="pr-link-stat-val">₪2,800</span>
+            <span class="pr-link-stat-label">מכירות</span>
+          </div>
+          <div class="pr-link-stat highlight">
+            <span class="pr-link-stat-val">₪140</span>
+            <span class="pr-link-stat-label">העמלה שלך</span>
+          </div>
+          <div class="pr-link-stat">
+            <span class="pr-link-stat-val">31</span>
+            <span class="pr-link-stat-label">קליקים</span>
+          </div>
+        </div>
+
+        <div class="whatsapp-preview-box">
+          <div class="wa-preview-header">
+            <span class="wa-icon">💬</span>
+            <span>הודעת ווטסאפ מוכנה</span>
+            <button class="wa-edit-btn" onclick="toggleEditWA('wa2')">✏ ערוך</button>
+          </div>
+          <div class="wa-message" id="wa2" contenteditable="false">
+🌙 Desert Moon — מסיבת VIP מיוחדת
+
+מסיבה פרטית ואיכותית במכתש רמון 🏜️
+📅 22 ספטמבר 2025
+🎫 כרטיסים: ₪200
+
+כרטיסים מוגבלים, רק למי שמקבל את הלינק 🤫
+👉 mesivateva.co.il/r/shaked/desert-moon
+          </div>
+          <div class="wa-actions">
+            <button class="btn-whatsapp" onclick="openWhatsapp('wa2')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              שלח בוואטסאפ
+            </button>
+            <button class="btn-copy-msg" onclick="copyMessage('wa2')">📋 העתק הודעה</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 3 -->
+      <div class="pr-link-card">
+        <div class="pr-link-card-header">
+          <div class="pr-link-event-emoji">🌊</div>
+          <div class="pr-link-event-info">
+            <h3>Beach Psytrance</h3>
+            <p>1 אוקטובר 2025 · חוף הים · ₪90 לכרטיס</p>
+          </div>
+          <span class="event-type-badge public">פומבית</span>
+        </div>
+
+        <div class="pr-link-url-box">
+          <span class="pr-link-url" id="link3">mesivateva.co.il/r/shaked/beach-psy</span>
+          <button class="copy-link-btn" onclick="copyLink('mesivateva.co.il/r/shaked/beach-psy', this)">
+            📋 העתק
+          </button>
+        </div>
+
+        <div class="pr-link-stats">
+          <div class="pr-link-stat">
+            <span class="pr-link-stat-val">3</span>
+            <span class="pr-link-stat-label">כרטיסים</span>
+          </div>
+          <div class="pr-link-stat">
+            <span class="pr-link-stat-val">₪270</span>
+            <span class="pr-link-stat-label">מכירות</span>
+          </div>
+          <div class="pr-link-stat highlight">
+            <span class="pr-link-stat-val">₪13.50</span>
+            <span class="pr-link-stat-label">העמלה שלך</span>
+          </div>
+          <div class="pr-link-stat">
+            <span class="pr-link-stat-val">18</span>
+            <span class="pr-link-stat-label">קליקים</span>
+          </div>
+        </div>
+
+        <div class="whatsapp-preview-box">
+          <div class="wa-preview-header">
+            <span class="wa-icon">💬</span>
+            <span>הודעת ווטסאפ מוכנה</span>
+            <button class="wa-edit-btn" onclick="toggleEditWA('wa3')">✏ ערוך</button>
+          </div>
+          <div class="wa-message" id="wa3" contenteditable="false">
+🌊 Beach Psytrance — על שפת הים!
+
+סט של לילה שלם על החוף 🌅
+📅 1 אוקטובר 2025
+🎫 כרטיסים: ₪90 בלבד!
+
+👉 mesivateva.co.il/r/shaked/beach-psy
+          </div>
+          <div class="wa-actions">
+            <button class="btn-whatsapp" onclick="openWhatsapp('wa3')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              שלח בוואטסאפ
+            </button>
+            <button class="btn-copy-msg" onclick="copyMessage('wa3')">📋 העתק הודעה</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EARNINGS BREAKDOWN -->
+    <div class="earnings-section">
+      <h2 class="pr-section-title">פירוט הרווחים שלך</h2>
+      <div class="earnings-card">
+        <div class="earnings-row">
+          <span>Forest Rave — 89 כרטיסים × ₪120 × 5%</span>
+          <strong>₪534</strong>
+        </div>
+        <div class="earnings-row">
+          <span>Desert Moon — 14 כרטיסים × ₪200 × 5%</span>
+          <strong>₪140</strong>
+        </div>
+        <div class="earnings-row">
+          <span>Beach Psytrance — 3 כרטיסים × ₪90 × 5%</span>
+          <strong>₪13.50</strong>
+        </div>
+        <div class="earnings-total">
+          <span>סה"כ עמלה שנצברת</span>
+          <strong class="total-amount">₪687.50</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

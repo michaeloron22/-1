@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מסיבוטבע — מסיבות טבע בישראל</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">🌿</span>
+      <span class="logo-text">מסיבוטבע</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">מסיבות</a>
+      <a href="#" class="nav-link">אמנים</a>
+      <a href="#" class="nav-link">אודות</a>
+    </div>
+    <div class="nav-actions">
+      <a href="producer.html" class="btn-outline-nav">מפיק? כנס כאן</a>
+      <a href="#" class="btn-nav" onclick="showLogin()">התחברות</a>
+    </div>
+    <button class="hamburger" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">מסיבות</a>
+  <a href="#">אמנים</a>
+  <a href="producer.html">כניסה למפיקים</a>
+  <a href="#" onclick="showLogin()">התחברות</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-particles" id="particles"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">🎵 עכשיו — 3 מסיבות קרובות</div>
+    <h1 class="hero-title">מסיבות טבע.<br><span class="hero-accent">חוויה אמיתית.</span></h1>
+    <p class="hero-sub">כרטיסים למסיבות הפסיכדלי, טבע ואלקטרוני הכי טובות בישראל</p>
+    <div class="hero-search">
+      <input type="text" placeholder="חפש מסיבה, מיקום, תאריך..." class="search-input" id="heroSearch" oninput="filterEvents()">
+      <button class="search-btn">חיפוש</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>2,400+</strong><span>כרטיסים נמכרו</span></div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat"><strong>18+</strong><span>מסיבות ב-2025</span></div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat"><strong>100%</strong><span>אוהבי טבע</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>גלול למסיבות</span>
+    <div class="scroll-arrow">↓</div>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar" id="filterBar">
+  <div class="filter-inner">
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="setFilter('all', this)">הכל</button>
+      <button class="filter-tab" onclick="setFilter('psytrance', this)">🌀 פסיכדלי</button>
+      <button class="filter-tab" onclick="setFilter('techno', this)">⚡ טכנו</button>
+      <button class="filter-tab" onclick="setFilter('ambient', this)">🌊 אמביאנט</button>
+      <button class="filter-tab" onclick="setFilter('upcoming', this)">📅 עתידיות</button>
+    </div>
+    <div class="filter-sort">
+      <select onchange="sortEvents(this.value)">
+        <option value="date">לפי תאריך</option>
+        <option value="price-asc">מחיר: נמוך לגבוה</option>
+        <option value="price-desc">מחיר: גבוה לנמוך</option>
+        <option value="popular">הכי פופולרי</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- EVENTS SECTION -->
+<main class="events-section" id="eventsSection">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">מסיבות קרובות</h2>
+      <span class="events-count" id="eventsCount">3 מסיבות</span>
+    </div>
+    <div class="events-grid" id="eventsGrid">
+      <!-- Events injected by JS -->
+    </div>
+  </div>
+</main>
+
+<!-- PAST EVENTS -->
+<section class="past-section">
+  <div class="container">
+    <h2 class="section-title">מסיבות שעברו</h2>
+    <div class="past-grid">
+      <div class="past-card">
+        <div class="past-img" style="background: linear-gradient(135deg, #1a1a2e, #16213e)">
+          <div class="past-img-emoji">🌙</div>
+        </div>
+        <div class="past-info">
+          <h4>Lunar Gathering</h4>
+          <p>פברואר 2025 · הר מירון</p>
+          <span class="sold-out-badge">אזל</span>
+        </div>
+      </div>
+      <div class="past-card">
+        <div class="past-img" style="background: linear-gradient(135deg, #0d2137, #1a3a52)">
+          <div class="past-img-emoji">🔥</div>
+        </div>
+        <div class="past-info">
+          <h4>Desert Fire</h4>
+          <p>ינואר 2025 · הנגב</p>
+          <span class="sold-out-badge">אזל</span>
+        </div>
+      </div>
+      <div class="past-card">
+        <div class="past-img" style="background: linear-gradient(135deg, #0a2010, #143020)">
+          <div class="past-img-emoji">🌲</div>
+        </div>
+        <div class="past-info">
+          <h4>Forest Dreams</h4>
+          <p>דצמבר 2024 · יער בן שמן</p>
+          <span class="sold-out-badge">אזל</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PR CTA BANNER -->
+<section class="pr-banner">
+  <div class="container">
+    <div class="pr-banner-inner">
+      <div class="pr-banner-text">
+        <h3>יחצ"ן? הרוויח עמלה על כל כרטיס שתמכור</h3>
+        <p>קבל לינק אישי, שתף בוואטסאפ בקליק אחד — וקבל 5% על כל כרטיס</p>
+      </div>
+      <a href="pr-portal.html" class="btn-banner">הצטרף כיחצ"ן ←</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">🌿 מסיבוטבע</div>
+        <p>הפלטפורמה הישראלית למסיבות טבע ופסיכדלי</p>
+      </div>
+      <div class="footer-links">
+        <h5>ניווט</h5>
+        <a href="#">מסיבות</a>
+        <a href="#">אמנים</a>
+        <a href="producer.html">למפיקים</a>
+        <a href="pr-portal.html">ליחצ"נים</a>
+      </div>
+      <div class="footer-links">
+        <h5>עזרה</h5>
+        <a href="#">שאלות נפוצות</a>
+        <a href="#">מדיניות ביטול</a>
+        <a href="#">צור קשר</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 מסיבוטבע</span>
+      <span>נבנה עם ❤️ לאוהבי הטבע</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TICKET MODAL -->
+<div class="modal-overlay" id="ticketModal" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeTicketModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" onclick="closeLoginModal(event)">
+  <div class="modal-box modal-small">
+    <button class="modal-close" onclick="document.getElementById('loginModal').classList.remove('open')">✕</button>
+    <div class="login-form">
+      <div class="login-logo">🌿</div>
+      <h3>כניסה / הרשמה</h3>
+      <input type="tel" placeholder="מספר טלפון" class="form-input">
+      <button class="btn-primary-full">קבל קוד SMS</button>
+      <p class="login-sub">ממשיכים? אתם מסכימים ל<a href="#">תנאי השימוש</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

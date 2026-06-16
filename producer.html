@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>דשבורד מפיק — מסיבוטבע</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+
+<div class="dash-layout">
+  <!-- SIDEBAR -->
+  <aside class="dash-sidebar" id="dashSidebar">
+    <div class="dash-logo">
+      <a href="index.html">🌿 מסיבוטבע</a>
+    </div>
+    <nav class="dash-nav">
+      <div class="dash-nav-label">ניהול</div>
+      <a href="producer.html" class="dash-nav-item active">
+        <span class="dash-nav-icon">📊</span> דשבורד
+      </a>
+      <a href="#" class="dash-nav-item" onclick="showSection('events-sec')">
+        <span class="dash-nav-icon">🎪</span> מסיבות
+      </a>
+      <a href="#" class="dash-nav-item" onclick="showSection('pr-sec')">
+        <span class="dash-nav-icon">👥</span> יחצ"נים
+      </a>
+      <a href="#" class="dash-nav-item" onclick="showSection('commission-sec')">
+        <span class="dash-nav-icon">💰</span> עמלות
+      </a>
+      <div class="dash-nav-label" style="margin-top:1.5rem">כלים</div>
+      <a href="pr-portal.html" class="dash-nav-item">
+        <span class="dash-nav-icon">🔗</span> פורטל יחצ"ן
+      </a>
+      <a href="index.html" class="dash-nav-item">
+        <span class="dash-nav-icon">👁</span> תצוגת לקוח
+      </a>
+    </nav>
+    <div class="dash-user">
+      <div class="dash-user-avatar">מ</div>
+      <div>
+        <div class="dash-user-name">מתן המפיק</div>
+        <div class="dash-user-role">מפיק ראשי</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="dash-main">
+    <header class="dash-topbar">
+      <div class="dash-topbar-right">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+        <div>
+          <h1 class="dash-page-title" id="pageTitle">דשבורד</h1>
+          <p class="dash-page-sub">שלום מתן! הנה מה שקורה עכשיו 👋</p>
+        </div>
+      </div>
+      <div class="dash-topbar-actions">
+        <div class="live-badge"><span class="live-pulse"></span>מכירות חיות</div>
+        <button class="btn-dash-primary" onclick="openNewEventModal()">+ מסיבה חדשה</button>
+      </div>
+    </header>
+
+    <div class="dash-content" id="dashContent">
+
+      <!-- METRICS -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-icon">🎫</div>
+          <div class="metric-body">
+            <div class="metric-val" id="totalTickets">347</div>
+            <div class="metric-label">כרטיסים נמכרו</div>
+            <div class="metric-sub">מתוך 500 זמינים</div>
+          </div>
+        </div>
+        <div class="metric-card accent-green">
+          <div class="metric-icon">₪</div>
+          <div class="metric-body">
+            <div class="metric-val">41,640</div>
+            <div class="metric-label">הכנסה כוללת</div>
+            <div class="metric-sub">+18% מהחודש שעבר</div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">💸</div>
+          <div class="metric-body">
+            <div class="metric-val" id="totalCommission">2,082</div>
+            <div class="metric-label">עמלות יחצ"נים</div>
+            <div class="metric-sub">5% מכל מכירה</div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">👥</div>
+          <div class="metric-body">
+            <div class="metric-val">6</div>
+            <div class="metric-label">יחצ"נים פעילים</div>
+            <div class="metric-sub">3 מסיבות פעילות</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE SALES TABLE -->
+      <section class="dash-section" id="dashboard-sec">
+        <div class="dash-section-header">
+          <h2><span class="live-dot"></span>מכירות חיות — Forest Rave ראש השנה</h2>
+          <div class="dash-section-actions">
+            <select class="dash-select" onchange="switchEvent(this.value)">
+              <option value="forest">🌲 Forest Rave — ראש השנה</option>
+              <option value="desert">🔒 Desert Moon — VIP</option>
+              <option value="beach">🌊 Beach Psytrance</option>
+            </select>
+            <button class="btn-dash-outline" onclick="exportCSV()">⬇ ייצוא CSV</button>
+          </div>
+        </div>
+        <div class="progress-section">
+          <div class="progress-info">
+            <span>347 / 500 כרטיסים נמכרו</span>
+            <span class="progress-pct">69.4%</span>
+          </div>
+          <div class="dash-progress"><div class="dash-progress-fill" style="width:69.4%"></div></div>
+        </div>
+        <div class="table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>יחצ"ן</th>
+                <th>כרטיסים</th>
+                <th>הכנסה</th>
+                <th>עמלה 5%</th>
+                <th>אחרון</th>
+                <th>סטטוס</th>
+                <th>פעולות</th>
+              </tr>
+            </thead>
+            <tbody id="prTableBody">
+              <tr>
+                <td><div class="pr-cell"><div class="pr-avatar" style="background:#1a3a1a">ש</div><div><strong>שקד לוי</strong><div class="pr-link-small">r/shaked</div></div></div></td>
+                <td><strong>89</strong></td>
+                <td>₪10,680</td>
+                <td class="commission-cell">₪534</td>
+                <td class="time-cell">לפני 3 דק'</td>
+                <td><span class="status-badge active">פעיל</span></td>
+                <td><button class="action-btn" onclick="sendWhatsapp('שקד לוי')">📲</button></td>
+              </tr>
+              <tr>
+                <td><div class="pr-cell"><div class="pr-avatar" style="background:#1a1a3a">מ</div><div><strong>מיכל כהן</strong><div class="pr-link-small">r/michal</div></div></div></td>
+                <td><strong>72</strong></td>
+                <td>₪8,640</td>
+                <td class="commission-cell">₪432</td>
+                <td class="time-cell">לפני 12 דק'</td>
+                <td><span class="status-badge active">פעיל</span></td>
+                <td><button class="action-btn" onclick="sendWhatsapp('מיכל כהן')">📲</button></td>
+              </tr>
+              <tr>
+                <td><div class="pr-cell"><div class="pr-avatar" style="background:#2a1a0a">ל</div><div><strong>ליאור בן-דוד</strong><div class="pr-link-small">r/lior</div></div></div></td>
+                <td><strong>61</strong></td>
+                <td>₪7,320</td>
+                <td class="commission-cell">₪366</td>
+                <td class="time-cell">לפני 28 דק'</td>
+                <td><span class="status-badge active">פעיל</span></td>
+                <td><button class="action-btn" onclick="sendWhatsapp('ליאור בן-דוד')">📲</button></td>
+              </tr>
+              <tr>
+                <td><div class="pr-cell"><div class="pr-avatar" style="background:#1a2a1a">נ</div><div><strong>נועה שמיר</strong><div class="pr-link-small">r/noa</div></div></div></td>
+                <td><strong>48</strong></td>
+                <td>₪5,760</td>
+                <td class="commission-cell">₪288</td>
+                <td class="time-cell">לפני שעה</td>
+                <td><span class="status-badge pending">ממתין</span></td>
+                <td><button class="action-btn" onclick="sendWhatsapp('נועה שמיר')">📲</button></td>
+              </tr>
+              <tr>
+                <td><div class="pr-cell"><div class="pr-avatar" style="background:#2a1a2a">א</div><div><strong>אורי גולן</strong><div class="pr-link-small">r/uri</div></div></div></td>
+                <td><strong>44</strong></td>
+                <td>₪5,280</td>
+                <td class="commission-cell">₪264</td>
+                <td class="time-cell">לפני 2 שע'</td>
+                <td><span class="status-badge active">פעיל</span></td>
+                <td><button class="action-btn" onclick="sendWhatsapp('אורי גולן')">📲</button></td>
+              </tr>
+              <tr>
+                <td><div class="pr-cell"><div class="pr-avatar" style="background:#0a1a2a">ת</div><div><strong>תמר הרוש</strong><div class="pr-link-small">r/tamar</div></div></div></td>
+                <td><strong>33</strong></td>
+                <td>₪3,960</td>
+                <td class="commission-cell">₪198</td>
+                <td class="time-cell">אתמול</td>
+                <td><span class="status-badge inactive">לא פעיל</span></td>
+                <td><button class="action-btn" onclick="sendWhatsapp('תמר הרוש')">📲</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- COMMISSIONS SECTION -->
+      <section class="dash-section" id="commission-sec" style="display:none">
+        <div class="dash-section-header">
+          <h2>💰 סיכום עמלות</h2>
+          <button class="btn-dash-outline" onclick="exportCSV()">⬇ ייצוא Excel</button>
+        </div>
+        <div class="commission-summary">
+          <div class="commission-total">
+            <span>סה"כ לתשלום:</span>
+            <strong>₪2,082</strong>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr><th>יחצ"ן</th><th>כרטיסים</th><th>מכירות</th><th>5% עמלה</th><th>סטטוס</th><th>תשלום</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>שקד לוי</strong></td><td>89</td><td>₪10,680</td><td class="commission-cell">₪534</td><td><span class="status-badge pending">ממתין</span></td><td><button class="pay-btn" onclick="markPaid(this)">שלם ✓</button></td></tr>
+              <tr><td><strong>מיכל כהן</strong></td><td>72</td><td>₪8,640</td><td class="commission-cell">₪432</td><td><span class="status-badge pending">ממתין</span></td><td><button class="pay-btn" onclick="markPaid(this)">שלם ✓</button></td></tr>
+              <tr><td><strong>ליאור בן-דוד</strong></td><td>61</td><td>₪7,320</td><td class="commission-cell">₪366</td><td><span class="status-badge paid">שולם</span></td><td><span class="paid-text">✓ שולם</span></td></tr>
+              <tr><td><strong>נועה שמיר</strong></td><td>48</td><td>₪5,760</td><td class="commission-cell">₪288</td><td><span class="status-badge pending">ממתין</span></td><td><button class="pay-btn" onclick="markPaid(this)">שלם ✓</button></td></tr>
+              <tr><td><strong>אורי גולן</strong></td><td>44</td><td>₪5,280</td><td class="commission-cell">₪264</td><td><span class="status-badge paid">שולם</span></td><td><span class="paid-text">✓ שולם</span></td></tr>
+              <tr><td><strong>תמר הרוש</strong></td><td>33</td><td>₪3,960</td><td class="commission-cell">₪198</td><td><span class="status-badge pending">ממתין</span></td><td><button class="pay-btn" onclick="markPaid(this)">שלם ✓</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PR MANAGEMENT -->
+      <section class="dash-section" id="pr-sec" style="display:none">
+        <div class="dash-section-header">
+          <h2>👥 ניהול יחצ"נים</h2>
+          <button class="btn-dash-primary" onclick="openAddPRModal()">+ הוסף יחצ"ן</button>
+        </div>
+        <div class="pr-cards-grid">
+          <div class="pr-manage-card">
+            <div class="pr-manage-header">
+              <div class="pr-avatar-lg" style="background:#1a3a1a">ש</div>
+              <div>
+                <strong>שקד לוי</strong>
+                <div class="pr-phone">050-1234567</div>
+              </div>
+              <span class="status-badge active" style="margin-right:auto">פעיל</span>
+            </div>
+            <div class="pr-manage-stats">
+              <div><span>89</span>כרטיסים</div>
+              <div><span>₪534</span>עמלה</div>
+              <div><span>3</span>מסיבות</div>
+            </div>
+            <div class="pr-manage-link">
+              <code>mesivateva.co.il/r/shaked</code>
+              <button onclick="copyLink('mesivateva.co.il/r/shaked')">העתק</button>
+            </div>
+            <div class="pr-manage-actions">
+              <button class="btn-whatsapp-small" onclick="sendWhatsapp('שקד לוי')">📲 שלח לינק בוואטסאפ</button>
+              <button class="btn-dash-outline-small">✏ ערוך</button>
+            </div>
+          </div>
+          <div class="pr-manage-card">
+            <div class="pr-manage-header">
+              <div class="pr-avatar-lg" style="background:#1a1a3a">מ</div>
+              <div>
+                <strong>מיכל כהן</strong>
+                <div class="pr-phone">052-9876543</div>
+              </div>
+              <span class="status-badge active" style="margin-right:auto">פעיל</span>
+            </div>
+            <div class="pr-manage-stats">
+              <div><span>72</span>כרטיסים</div>
+              <div><span>₪432</span>עמלה</div>
+              <div><span>2</span>מסיבות</div>
+            </div>
+            <div class="pr-manage-link">
+              <code>mesivateva.co.il/r/michal</code>
+              <button onclick="copyLink('mesivateva.co.il/r/michal')">העתק</button>
+            </div>
+            <div class="pr-manage-actions">
+              <button class="btn-whatsapp-small" onclick="sendWhatsapp('מיכל כהן')">📲 שלח לינק בוואטסאפ</button>
+              <button class="btn-dash-outline-small">✏ ערוך</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EVENTS MANAGEMENT -->
+      <section class="dash-section" id="events-sec" style="display:none">
+        <div class="dash-section-header">
+          <h2>🎪 ניהול מסיבות</h2>
+          <button class="btn-dash-primary" onclick="openNewEventModal()">+ מסיבה חדשה</button>
+        </div>
+        <div class="events-manage-list">
+          <div class="event-manage-row">
+            <div class="event-manage-emoji">🌲</div>
+            <div class="event-manage-info">
+              <strong>Forest Rave — ראש השנה</strong>
+              <span>15.09.2025 · עין זיוון · ₪120</span>
+            </div>
+            <div class="event-manage-progress">
+              <div class="small-progress"><div style="width:69.4%"></div></div>
+              <span>347/500</span>
+            </div>
+            <span class="status-badge active">פומבית</span>
+            <div class="event-manage-actions">
+              <button class="btn-dash-outline-small" onclick="showSection('dashboard-sec')">📊 סטטיסטיקות</button>
+              <button class="btn-dash-outline-small">✏ ערוך</button>
+            </div>
+          </div>
+          <div class="event-manage-row">
+            <div class="event-manage-emoji">🔒</div>
+            <div class="event-manage-info">
+              <strong>Desert Moon — VIP</strong>
+              <span>22.09.2025 · מכתש רמון · ₪200</span>
+            </div>
+            <div class="event-manage-progress">
+              <div class="small-progress"><div style="width:58%"></div></div>
+              <span>58/100</span>
+            </div>
+            <span class="status-badge" style="background:#2a0a0a;color:#ff6b6b">פרטית 🔒</span>
+            <div class="event-manage-actions">
+              <button class="btn-dash-outline-small">📊 סטטיסטיקות</button>
+              <button class="btn-dash-outline-small">✏ ערוך</button>
+            </div>
+          </div>
+          <div class="event-manage-row">
+            <div class="event-manage-emoji">🌊</div>
+            <div class="event-manage-info">
+              <strong>Beach Psytrance</strong>
+              <span>01.10.2025 · חוף הים · ₪90</span>
+            </div>
+            <div class="event-manage-progress">
+              <div class="small-progress"><div style="width:4%"></div></div>
+              <span>12/300</span>
+            </div>
+            <span class="status-badge active">פומבית</span>
+            <div class="event-manage-actions">
+              <button class="btn-dash-outline-small">📊 סטטיסטיקות</button>
+              <button class="btn-dash-outline-small">✏ ערוך</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- NEW EVENT MODAL -->
+<div class="modal-overlay" id="newEventModal" onclick="closeNewEventModal(event)">
+  <div class="modal-box modal-form" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="document.getElementById('newEventModal').classList.remove('open')">✕</button>
+    <h3 class="modal-title">🎪 מסיבה חדשה</h3>
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>שם המסיבה</label>
+        <input type="text" placeholder="לדוגמה: Forest Rave — ראש השנה 2025" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>תאריך</label>
+        <input type="date" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>מיקום</label>
+        <input type="text" placeholder="עין זיוון, גולן" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>מחיר כרטיס (₪)</label>
+        <input type="number" placeholder="120" class="form-input" id="ticketPriceInput" oninput="calcCommission()">
+      </div>
+      <div class="form-group">
+        <label>כמות כרטיסים</label>
+        <input type="number" placeholder="500" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>סוג מסיבה</label>
+        <select class="form-input">
+          <option>פסיכדלי</option>
+          <option>טכנו</option>
+          <option>אמביאנט</option>
+          <option>מיקס</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>תמונת כריכה (URL)</label>
+        <input type="text" placeholder="https://..." class="form-input">
+      </div>
+      <div class="form-group full">
+        <label>תיאור</label>
+        <textarea placeholder="תאר את המסיבה..." class="form-input form-textarea"></textarea>
+      </div>
+      <div class="form-group full">
+        <div class="toggle-row-form">
+          <div>
+            <strong>🔒 מסיבה פרטית</strong>
+            <div class="toggle-sub">גישה דרך לינק בלבד — לא מופיעה בחיפוש הציבורי</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="privateToggle">
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+      </div>
+      <div class="form-group full commission-preview" id="commissionPreview" style="display:none">
+        <div class="commission-info-box">
+          <span>💸 עמלה יחצ"ן: <strong id="commissionAmount">₪6</strong> לכרטיס (5%)</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-modal-cancel" onclick="document.getElementById('newEventModal').classList.remove('open')">ביטול</button>
+      <button class="btn-modal-submit" onclick="createEvent()">צור מסיבה 🎪</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD PR MODAL -->
+<div class="modal-overlay" id="addPRModal" onclick="event.target===this&&this.classList.remove('open')">
+  <div class="modal-box modal-form" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="document.getElementById('addPRModal').classList.remove('open')">✕</button>
+    <h3 class="modal-title">👤 הוסף יחצ"ן</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>שם מלא</label>
+        <input type="text" placeholder="שקד לוי" class="form-input" id="newPRName">
+      </div>
+      <div class="form-group">
+        <label>טלפון</label>
+        <input type="tel" placeholder="050-0000000" class="form-input">
+      </div>
+      <div class="form-group full">
+        <label>שם משתמש לקישור</label>
+        <div class="link-input-wrap">
+          <span class="link-prefix">mesivateva.co.il/r/</span>
+          <input type="text" placeholder="shaked" class="form-input link-input" id="newPRSlug">
+        </div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-modal-cancel" onclick="document.getElementById('addPRModal').classList.remove('open')">ביטול</button>
+      <button class="btn-modal-submit" onclick="addPR()">הוסף יחצ"ן ✓</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
